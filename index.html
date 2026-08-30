@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Roasters — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><span class="brand__mark"></span> Meridian Roasters</div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌗 <span id="themeLabel">Dark mode</span></button>
+  </header>
+
+  <div class="main-region">
+    <nav class="sidebar" aria-label="Primary">
+      <a class="sidebar__link" aria-current="page" href="#">Overview</a>
+      <a class="sidebar__link" href="#">Roast Batches</a>
+      <a class="sidebar__link" href="#">Green Coffee Stock</a>
+      <a class="sidebar__link" href="#">Wholesale Orders</a>
+      <a class="sidebar__link" href="#">Cupping Notes</a>
+    </nav>
+
+    <main class="content">
+      <div class="content__header">
+        <h1>Today's Roast Floor</h1>
+        <p>Live batch metrics, inventory, and quality scores across the Meridian roastery — updated every 90 seconds.</p>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card__eyebrow">Batches Roasted Today</div>
+          <div class="card__value">18</div>
+          <span class="card__delta card__delta--up">▲ 12% vs yesterday</span>
+        </div>
+
+        <div class="card">
+          <div class="card__eyebrow">Green Coffee On Hand</div>
+          <div class="card__value">4,120 kg</div>
+          <span class="card__delta card__delta--down">▼ 3% this week</span>
+        </div>
+
+        <div class="card">
+          <div class="card__eyebrow">Avg. Cupping Score</div>
+          <div class="card__value">87.4</div>
+          <span class="card__delta card__delta--up">▲ 0.6 pts</span>
+        </div>
+
+        <div class="card card--wide">
+          <div class="flex-between">
+            <div>
+              <div class="card__eyebrow">Current Batch — Ethiopia Guji Lot 4</div>
+              <h3>City+ Roast Progress</h3>
+              <p class="text-secondary">First crack logged at 8:42, developing toward target drop temp.</p>
+            </div>
+            <div class="roast-gauge" style="--gauge-pct:72%">
+              <span class="roast-gauge__label">204°C</span>
+              <span class="roast-gauge__unit">drop temp</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__eyebrow">Wholesale Orders Pending</div>
+          <div class="card__value">27</div>
+          <span class="card__delta card__delta--up">▲ 5 new</span>
+        </div>
+
+        <div class="card">
+          <div class="card__eyebrow">Roaster Uptime</div>
+          <div class="card__value">98.2%</div>
+          <span class="card__delta card__delta--up">▲ steady</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  const toggle = document.getElementById('themeToggle');
+  const label = document.getElementById('themeLabel');
+  toggle.addEventListener('click', () => {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    label.textContent = isDark ? 'Dark mode' : 'Light mode';
+  });
+</script>
+</body>
+</html>

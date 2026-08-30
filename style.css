@@ -1,0 +1,421 @@
+/* ==========================================================================
+   MERIDIAN ROASTERS — Dashboard Design System
+   Responsive Design Tokens & Mobile-First CSS Architecture
+   ========================================================================== */
+
+/* -------------------------------------------------------------------------
+   1. DESIGN TOKENS
+   ------------------------------------------------------------------------- */
+:root {
+  /* --- Brand color primitives --- */
+  --color-ink-900: #1C1A17;
+  --color-ink-700: #35312C;
+  --color-ink-500: #5C564D;
+  --color-cream-100: #F7F3EC;
+  --color-cream-200: #EFE8DA;
+  --color-cream-300: #E3D9C6;
+
+  --color-copper-600: #B5651D;
+  --color-copper-500: #C97A32;
+  --color-copper-300: #E3B688;
+
+  --color-sage-600: #4A6C5A;
+  --color-sage-300: #A8C3B4;
+
+  --color-alert-600: #C0392B;
+  --color-alert-300: #E8A79E;
+
+  /* --- Semantic tokens (light theme default) --- */
+  --surface-canvas: var(--color-cream-100);
+  --surface-panel: rgba(255, 255, 255, 0.55);
+  --surface-panel-solid: #FFFFFF;
+  --surface-border: rgba(28, 26, 23, 0.10);
+  --surface-overlay-blur: 16px;
+
+  --text-primary: var(--color-ink-900);
+  --text-secondary: var(--color-ink-500);
+  --text-inverse: var(--color-cream-100);
+  --text-accent: var(--color-copper-600);
+
+  --accent-primary: var(--color-copper-600);
+  --accent-secondary: var(--color-sage-600);
+  --accent-alert: var(--color-alert-600);
+
+  --shadow-color: 28, 26, 23;
+  --shadow-soft: 0 1px 2px rgba(var(--shadow-color), 0.04),
+                  0 8px 24px rgba(var(--shadow-color), 0.08);
+  --shadow-lift: 0 4px 8px rgba(var(--shadow-color), 0.06),
+                  0 16px 40px rgba(var(--shadow-color), 0.14);
+
+  /* --- Typography scale (fluid, clamp-based) --- */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --text-xs:   clamp(0.72rem, 0.69rem + 0.15vw, 0.80rem);
+  --text-sm:   clamp(0.84rem, 0.80rem + 0.18vw, 0.92rem);
+  --text-base: clamp(0.95rem, 0.90rem + 0.22vw, 1.05rem);
+  --text-lg:   clamp(1.10rem, 1.02rem + 0.35vw, 1.30rem);
+  --text-xl:   clamp(1.35rem, 1.20rem + 0.65vw, 1.75rem);
+  --text-2xl:  clamp(1.75rem, 1.45rem + 1.30vw, 2.60rem);
+  --text-3xl:  clamp(2.20rem, 1.70rem + 2.20vw, 3.60rem);
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+
+  /* --- Spacing tokens (4px base scale) --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Fluid section padding: shrinks/grows with viewport, never causes overflow */
+  --space-section: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --space-gutter: clamp(1rem, 0.7rem + 1.5vw, 2rem);
+
+  /* --- Border radius tokens --- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+
+  /* --- Motion tokens --- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+
+  /* --- Layout tokens --- */
+  --sidebar-width: 264px;
+  --content-max: 1320px;
+  --grid-min-card: 260px;
+
+  /* --- Breakpoint reference (documented; used via media queries below) ---
+     --bp-mobile:  320px  (base, mobile-first)
+     --bp-tablet:  768px
+     --bp-desktop: 1024px
+     --bp-wide:    1440px
+  */
+}
+
+/* --- Dark theme override (via [data-theme="dark"] or prefers-color-scheme) --- */
+[data-theme="dark"] {
+  --surface-canvas: #14120F;
+  --surface-panel: rgba(28, 26, 23, 0.55);
+  --surface-panel-solid: #1F1C18;
+  --surface-border: rgba(247, 243, 236, 0.10);
+
+  --text-primary: var(--color-cream-100);
+  --text-secondary: #B3ABA0;
+  --text-inverse: var(--color-ink-900);
+  --text-accent: var(--color-copper-500);
+
+  --accent-primary: var(--color-copper-500);
+  --accent-secondary: var(--color-sage-300);
+
+  --shadow-color: 0, 0, 0;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.20),
+                  0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 4px 10px rgba(0, 0, 0, 0.30),
+                  0 20px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* -------------------------------------------------------------------------
+   2. RESET & BASE
+   ------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden; /* belt-and-suspenders against mobile horizontal scroll */
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  transition: background-color var(--duration-base) var(--ease-standard),
+              color var(--duration-base) var(--ease-standard);
+}
+
+img, svg, video { max-width: 100%; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: var(--leading-tight);
+  margin: 0 0 var(--space-2);
+  font-weight: 600;
+}
+
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-lg); }
+
+p { margin: 0 0 var(--space-3); color: var(--text-secondary); }
+
+a { color: var(--text-accent); }
+
+button { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* -------------------------------------------------------------------------
+   3. LAYOUT SHELL (mobile-first: stacked → sidebar at tablet+)
+   ------------------------------------------------------------------------- */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-gutter);
+  background: var(--surface-panel);
+  backdrop-filter: blur(var(--surface-overlay-blur));
+  -webkit-backdrop-filter: blur(var(--surface-overlay-blur));
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.brand__mark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: conic-gradient(var(--accent-primary), var(--color-copper-300), var(--accent-primary));
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--surface-border);
+  background: var(--surface-panel-solid);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+.theme-toggle:hover { transform: translateY(-1px); box-shadow: var(--shadow-soft); }
+.theme-toggle:active { transform: translateY(0); }
+
+.main-region {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: var(--space-3) var(--space-gutter);
+  border-bottom: 1px solid var(--surface-border);
+  scrollbar-width: thin;
+}
+
+.sidebar__link {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+.sidebar__link:hover { background: var(--surface-panel-solid); color: var(--text-primary); }
+.sidebar__link[aria-current="page"] {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.content {
+  padding: var(--space-section) var(--space-gutter);
+  max-width: var(--content-max);
+  margin-inline: auto;
+  width: 100%;
+}
+
+.content__header { margin-bottom: var(--space-6); }
+.content__header p { max-width: 60ch; }
+
+/* -------------------------------------------------------------------------
+   4. RESPONSIVE DASHBOARD GRID
+   Mobile-first: single column at 320px, expanding via fluid breakpoints
+   ------------------------------------------------------------------------- */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  width: 100%;
+}
+
+/* Tablet: 768px — two columns */
+@media (min-width: 48em) {
+  .dash-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .content { padding-inline: var(--space-7); }
+  .main-region { flex-direction: row; }
+  .sidebar {
+    flex-direction: column;
+    overflow-x: visible;
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    border-bottom: none;
+    border-right: 1px solid var(--surface-border);
+    height: calc(100vh - 65px);
+    position: sticky;
+    top: 65px;
+  }
+  .sidebar__link { text-align: left; }
+  .content { flex: 1; min-width: 0; }
+}
+
+/* Desktop: 1024px — auto-fit responsive card grid */
+@media (min-width: 64em) {
+  .dash-grid {
+    grid-template-columns: repeat(auto-fit, minmax(var(--grid-min-card), 1fr));
+  }
+  .card--wide { grid-column: span 2; }
+}
+
+/* Wide desktop: 1440px — cap card growth, add breathing room */
+@media (min-width: 90em) {
+  .content { padding-inline: var(--space-8); }
+  .dash-grid { gap: var(--space-6); }
+}
+
+/* -------------------------------------------------------------------------
+   5. CARDS — glassmorphism, soft shadow, hover lift
+   ------------------------------------------------------------------------- */
+.card {
+  position: relative;
+  background: var(--surface-panel);
+  backdrop-filter: blur(var(--surface-overlay-blur));
+  -webkit-backdrop-filter: blur(var(--surface-overlay-blur));
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--duration-base) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard);
+  min-width: 0; /* prevents grid blowout on long content */
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--color-copper-300);
+}
+
+.card__eyebrow {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.card__value {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  margin: var(--space-1) 0;
+}
+
+.card__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+}
+.card__delta--up { color: var(--accent-secondary); background: rgba(74, 108, 90, 0.12); }
+.card__delta--down { color: var(--accent-alert); background: rgba(192, 57, 43, 0.12); }
+
+/* -------------------------------------------------------------------------
+   6. SIGNATURE ELEMENT — Roast Gauge (pure CSS conic-gradient dial)
+   ------------------------------------------------------------------------- */
+.roast-gauge {
+  --gauge-pct: 72%;
+  width: clamp(120px, 30vw, 160px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-inline: auto;
+  background:
+    radial-gradient(closest-side, var(--surface-panel-solid) 72%, transparent 73% 100%),
+    conic-gradient(var(--accent-primary) var(--gauge-pct), var(--surface-border) 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.roast-gauge__label {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+.roast-gauge__unit {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  position: absolute;
+  bottom: 22%;
+}
+
+/* -------------------------------------------------------------------------
+   7. UTILITIES
+   ------------------------------------------------------------------------- */
+.flex-between { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.text-secondary { color: var(--text-secondary); }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
